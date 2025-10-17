@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import Image from "next/image"
 import { storage, WebsiteContent } from "@/lib/storage"
 
 // Password Lock Component
@@ -295,7 +296,7 @@ export default function AdminDashboard() {
                   {content.hero.image && (
                     <div className="mt-6 p-4 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-xl border-2 border-white/10">
                       <p className="text-sm font-semibold text-gray-300 mb-3">✨ Image Preview:</p>
-                      <img src={content.hero.image} alt="Hero" className="w-full h-48 object-cover rounded-lg" />
+                      <Image src={content.hero.image} alt="Hero" className="w-full h-48 object-cover rounded-lg" />
                     </div>
                   )}
                 </div>
@@ -404,7 +405,7 @@ export default function AdminDashboard() {
                   {content.about.image && (
                     <div className="mt-6 p-4 bg-white rounded-xl border-2 border-gray-200">
                       <p className="text-sm font-semibold text-gray-700 mb-3">✨ Image Preview:</p>
-                      <img src={content.about.image} alt="About" className="w-full h-48 object-cover rounded-lg" />
+                      <Image src={content.about.image} alt="About" width={800} height={400} className="w-full h-48 object-cover rounded-lg" />
                     </div>
                   )}
                   <div className="group">

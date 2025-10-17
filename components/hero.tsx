@@ -6,7 +6,17 @@ import { storage } from '@/lib/storage'
 
 export default function Hero() {
   const [isVisible, setIsVisible] = useState(false)
-  const [heroContent, setHeroContent] = useState<any>(null)
+  const [heroContent, setHeroContent] = useState<{
+    title: string;
+    subtitle: string;
+    buttonText: string;
+    ctaText: string;
+  }>({
+    title: '',
+    subtitle: '',
+    buttonText: '',
+    ctaText: ''
+  })
   const [currentImage, setCurrentImage] = useState(0)
 
   const images = [
@@ -26,7 +36,7 @@ export default function Hero() {
     }, 3000)
 
     return () => clearInterval(interval)
-  }, [])
+  }, [images.length])
 
   if (!heroContent) return null
 

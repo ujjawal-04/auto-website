@@ -2,14 +2,8 @@
 
 import { 
   Wrench, 
-  Car, 
-  Gauge, 
-  Battery, 
-  Droplets,
-  Settings,
-  Sparkles,
-  CheckCircle,
-  CarFront
+  Gauge,
+  CheckCircle
 } from "lucide-react"
 import { useState, useEffect, useRef } from "react"
 import { storage } from "@/lib/storage"
@@ -36,6 +30,13 @@ interface Feature {
 interface TiltCardProps {
   children: React.ReactNode
   feature: Feature
+}
+
+interface ServiceType {
+  id: string;
+  title: string;
+  description: string;
+  icon?: string;
 }
 
 // Custom animated progress component
@@ -199,12 +200,12 @@ function TiltCard({ children, feature }: TiltCardProps) {
 // Updated Services Component
 export default function Services() {
   const [isVisible, setIsVisible] = useState(false)
-  const sectionRef = useRef<HTMLDivElement>(null)
-  const [services, setServices] = useState<any>(null)
+  const sectionRef = useRef<HTMLDivElement>(null)  
+  const [services, setServices] = useState<ServiceType[]>([])
 
   useEffect(() => {
     const content = storage.getContent()
-    setServices(content.services)
+    setServices(content.services || [])
   }, [])
 
   useEffect(() => {
@@ -232,7 +233,7 @@ export default function Services() {
     {
       icon: <Wrench className="h-6 w-6" />,
       title: "Auto Repair",
-      description: services.repair.description,
+      description: services.find(service => service.title === "Auto Repair")?.description || "",
       color: "orange",
       highlight: "Expert repairs for all makes and models",
       image: "/images/repair.jpg"
@@ -240,7 +241,7 @@ export default function Services() {
     {
       icon: <Gauge className="h-6 w-6" />,
       title: "Diagnostics",
-      description: services.diagnostic.description,
+      description: services.find(service => service.title === "Diagnostics")?.description || "",
       color: "cyan",
       highlight: "State-of-the-art diagnostic equipment",
       image: "/images/diagnostic.jpg"

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { storage } from "@/lib/storage"
 
 export default function Footer() {
-  const [footerData, setFooterData] = useState<any>(null)
+  const [footerData, setFooterData] = useState<{ companyName: string; tagline: string } | null>(null)
   const currentYear = new Date().getFullYear()
 
   useEffect(() => {
